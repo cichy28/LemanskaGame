@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pl">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Instrukcja do Gry - Strona 2</title>
+		<!-- Ładowanie Google Fonts dla niestandardowej czcionki, która pasuje do modowego stylu -->
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@200..800&display=swap"
+			rel="stylesheet"
+		/>
+		<!-- Ładowanie Tailwind CSS -->
+		<script src="https://cdn.tailwindcss.com"></script>
+		<style>
+			/* Minimalistyczny, modowy styl */
+			body {
+				font-family: "Bricolage Grotesque", serif;
+				letter-spacing: 0.5px;
+				text-transform: uppercase;
+			}
+
+			/* Ustawienie marginesów dla głównych sekcji */
+			.section {
+				margin-bottom: 2.5rem; /* Zwiększony margines dla lepszego odstępu */
+			}
+
+			/* Nowa ramka inspirowana kartą z załącznika */
+			.styled-border {
+				border: 2px solid #000;
+				position: relative;
+				box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+				height: 1122px; /* Stała wysokość dla A4 w pionie */
+				padding: 1cm;
+			}
+
+			/* Stylizacja dla druku */
+			@media print {
+				body {
+					background-color: #fff !important;
+					color: #000 !important;
+					margin: 0;
+					padding: 0;
+					font-size: 11pt;
+					font-family: "Bricolage Grotesque", serif;
+					text-transform: uppercase;
+				}
+				.container {
+					border: none;
+					box-shadow: none;
+					max-width: none;
+					width: 100%;
+					padding: 1cm;
+				}
+				.styled-border {
+					border: 2px solid #000;
+					position: relative;
+					box-shadow: none;
+					height: auto; /* Zmiana na auto dla lepszego dopasowania do druku */
+				}
+				h1,
+				h2,
+				h3 {
+					color: #000 !important;
+					letter-spacing: 0;
+					font-weight: bold;
+					text-align: left;
+				}
+				h1 {
+					font-size: 20pt;
+					border-bottom: 2px solid black;
+					padding-bottom: 5px;
+				}
+				h2 {
+					font-size: 16pt;
+					border-bottom: 1px solid black;
+					padding-bottom: 3px;
+					margin-top: 15px;
+				}
+				h3 {
+					font-size: 14pt;
+					margin-bottom: 5px;
+				}
+				.section {
+					padding: 0;
+					margin-bottom: 15px;
+					border: none;
+					box-shadow: none;
+					background-color: transparent !important;
+				}
+				p,
+				ul,
+				ol,
+				li {
+					font-size: 11pt;
+					color: #000;
+					line-height: 1.4;
+				}
+			}
+		</style>
+	</head>
+	<body class="bg-white text-black p-4 sm:p-8 md:p-12 antialiased">
+		<!-- Główny kontener z maksymalną szerokością i wyśrodkowaniem -->
+		<div class="container mx-auto max-w-4xl bg-white rounded-lg styled-border">
+			<!-- Sekcja z opisem tury -->
+			<div class="section">
+				<h2 class="text-xl font-bold text-gray-800 text-left mb-4 pb-2 border-b-2 border-gray-300">Twoja Tura</h2>
+				<p class="text-sm text-gray-700 leading-relaxed text-left font-light">
+					Na początku swojej tury dobierz 1 kartę ruchu, a następnie wykonaj jedną z 3 dostępnych akcji.
+				</p>
+			</div>
+
+			<!-- Sekcja z dostępnymi akcjami -->
+			<div class="section">
+				<h2 class="text-xl font-bold text-gray-900 mb-6 pb-2 border-b-2 border-gray-300">Dostępne Akcje</h2>
+				<div class="space-y-8">
+					<div>
+						<h3 class="text-base font-semibold text-gray-800 mb-3 text-left">1. Akcja: Ruch</h3>
+						<ul class="list-disc list-inside space-y-2 text-sm font-light text-left">
+							<li>Odrzuć 2 karty Nutek lub 2 karty Kabanosów, aby przesunąć pionek o 1 pole.</li>
+							<li>Odrzuć 2 karty Wieszaków lub 2 karty Gazów, aby przesunąć pionek o 2 pola.</li>
+							<li>Odrzuć Jokera, aby przesunąć pionek o 1, 2 lub 3 pola.</li>
+						</ul>
+					</div>
+					<div>
+						<h3 class="text-base font-semibold text-gray-800 mb-3 text-left">2. Akcja: Zakup Karty Wydarzenia</h3>
+						<ul class="list-disc list-inside space-y-2 text-sm font-light text-left">
+							<li>
+								Odrzuć z ręki zestaw 4 różnych kart (każda z innym symbolem), aby wziąć jedną Kartę Wydarzenia z „Rynku
+								Kart” lub z talii.
+							</li>
+						</ul>
+					</div>
+					<div>
+						<h3 class="text-base font-semibold text-gray-800 mb-3 text-left">3. Akcja: Wymiana Kart</h3>
+						<ul class="list-disc list-inside space-y-2 text-sm font-light text-left">
+							<li>Odrzuć dowolną liczbę kart z ręki i dobierz tyle samo nowych.</li>
+						</ul>
+					</div>
+				</div>
+			</div>
+
+			<!-- Sekcja z opisem kart wydarzeń -->
+			<div class="section">
+				<h2 class="text-xl font-bold text-gray-800 text-left mb-4 pb-2 border-b-2 border-gray-300">Karty Wydarzeń</h2>
+				<p class="text-sm text-gray-700 leading-relaxed text-left font-light mb-4">
+					Karty te oferują jednorazowe akcje. Można je zagrywać w dowolnym momencie rozgrywki, zarówno na sobie, jak i
+					na dowolnym innym graczu, chyba że efekt karty mówi inaczej. Wiele z nich posiada dodatkowe warunki, które
+					modyfikują ich działanie.
+				</p>
+				<ul class="list-disc list-inside space-y-2 text-sm font-light text-left">
+					<li>Efekt Standardowy: Podstawowe działanie karty.</li>
+					<li>
+						Efekt Wzmocniony: Silniejsze działanie, jeśli Twój pionek stoi na polu z symbolem odpowiadającym karcie.
+					</li>
+				</ul>
+			</div>
+		</div>
+	</body>
+</html>

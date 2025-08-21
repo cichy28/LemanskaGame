@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="pl">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Instrukcja do Gry</title>
+		<!-- Ładowanie Google Fonts dla niestandardowej czcionki, która pasuje do modowego stylu -->
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@200..800&display=swap"
+			rel="stylesheet"
+		/>
+		<!-- Ładowanie Tailwind CSS -->
+		<script src="https://cdn.tailwindcss.com"></script>
+		<style>
+			/* Minimalistyczny, modowy styl */
+			body {
+				font-family: "Bricolage Grotesque", serif;
+				letter-spacing: 0.5px;
+				text-transform: uppercase;
+			}
+
+			/* Ustawienie marginesów dla głównych sekcji */
+			.section {
+				margin-bottom: 2.5rem; /* Zwiększony margines dla lepszego odstępu */
+			}
+
+			.card-symbol-list {
+				list-style: none;
+				padding: 0;
+				display: flex;
+				flex-wrap: wrap;
+				justify-content: flex-start;
+				gap: 15px;
+			}
+			.card-symbol-item {
+				display: flex;
+				flex-direction: column;
+				align-items: center;
+				width: 100px;
+				text-align: center;
+				padding: 8px;
+				border: 1px solid black;
+				border-radius: 0;
+				background-color: white;
+				filter: grayscale(100%);
+			}
+			.card-symbol-item img {
+				width: 45px;
+				height: 45px;
+				margin-bottom: 8px;
+				filter: grayscale(100%);
+			}
+
+			/* Nowa ramka inspirowana kartą z załącznika */
+			.styled-border {
+				border: 2px solid #000;
+				position: relative;
+				box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+				height: 1122px; /* Stała wysokość dla A4 w pionie */
+				padding: 1cm;
+			}
+
+			/* Stylizacja dla druku */
+			@media print {
+				body {
+					background-color: #fff !important;
+					color: #000 !important;
+					margin: 0;
+					padding: 0;
+					font-size: 11pt;
+					font-family: "Bricolage Grotesque", serif;
+					text-transform: uppercase;
+				}
+				.container {
+					border: none;
+					box-shadow: none;
+					max-width: none;
+					width: 100%;
+					padding: 1cm;
+				}
+				.styled-border {
+					border: 2px solid #000;
+					position: relative;
+					box-shadow: none;
+					height: auto; /* Zmiana na auto dla lepszego dopasowania do druku */
+				}
+				h1,
+				h2,
+				h3 {
+					color: #000 !important;
+					letter-spacing: 0;
+					font-weight: bold;
+					text-align: left;
+				}
+				h1 {
+					font-size: 20pt;
+					border-bottom: 2px solid black;
+					padding-bottom: 5px;
+				}
+				h2 {
+					font-size: 16pt;
+					border-bottom: 1px solid black;
+					padding-bottom: 3px;
+					margin-top: 15px;
+				}
+				h3 {
+					font-size: 14pt;
+					margin-bottom: 5px;
+				}
+				.section {
+					padding: 0;
+					margin-bottom: 15px;
+					border: none;
+					box-shadow: none;
+					background-color: transparent !important;
+				}
+				p,
+				ul,
+				ol,
+				li {
+					font-size: 11pt;
+					color: #000;
+					line-height: 1.4;
+				}
+				.card-symbol-item img {
+					filter: grayscale(100%);
+				}
+			}
+		</style>
+	</head>
+	<body class="bg-white text-black p-4 sm:p-8 md:p-12 antialiased">
+		<!-- Główny kontener z maksymalną szerokością i wyśrodkowaniem -->
+		<div class="container mx-auto max-w-4xl bg-white rounded-lg styled-border">
+			<!-- Nagłówek główny gry -->
+			<h1
+				class="text-4xl sm:text-5xl font-extrabold text-left mb-10 pb-4 border-b-4 border-black leading-tight tracking-widest"
+			>
+				Instrukcja do Gry
+			</h1>
+
+			<!-- Sekcja z celem gry -->
+			<div class="section">
+				<h2 class="text-xl font-bold text-gray-800 text-left mb-4 pb-2 border-b-2 border-gray-300">Cel Gry</h2>
+				<p class="text-sm text-gray-700 leading-relaxed text-left font-light">
+					Celem gry jest poznanie świata Moniki Lemańskiej, jej zainteresowań i kluczowych tekstów. Wygrywa gracz, który
+					jako pierwszy dotrze swoim pionkiem na ostatnie pole planszy, oznaczone zielonym domkiem.
+				</p>
+			</div>
+
+			<!-- Sekcja komponentów gry -->
+			<div class="section">
+				<h2 class="text-xl font-bold text-gray-900 mb-6 pb-2 border-b-2 border-gray-300">Komponenty Gry</h2>
+				<ul class="space-y-4 text-sm font-light">
+					<li>
+						<p>Fajna plansza i super pionki</p>
+					</li>
+					<li>
+						<span class="block mb-2">Talia Kart Ruchu:</span>
+						<ul class="card-symbol-list mt-4">
+							<li class="flex flex-col items-center p-3 card-symbol-item">
+								<img src="symbole kart ruchu\kabanosy.png" alt="Kabanos" class="card-image" />
+								<span class="mt-2 text-xs font-normal text-gray-700">Kabanos</span>
+							</li>
+							<li class="flex flex-col items-center p-3 card-symbol-item">
+								<img src="symbole kart ruchu\gas.png" alt="Gaz" class="card-image" />
+								<span class="mt-2 text-xs font-normal text-gray-700">Gaz</span>
+							</li>
+							<li class="flex flex-col items-center p-3 card-symbol-item">
+								<img src="symbole kart ruchu\nutki.png" alt="Nutki" class="card-image" />
+								<span class="mt-2 text-xs font-normal text-gray-700">Nutka</span>
+							</li>
+							<li class="flex flex-col items-center p-3 card-symbol-item">
+								<img src="symbole kart ruchu\wieszak.png" alt="Wieszak" class="card-image" />
+								<span class="mt-2 text-xs font-normal text-gray-700">Wieszak</span>
+							</li>
+							<li class="flex flex-col items-center p-3 card-symbol-item">
+								<img src="symbole kart ruchu\joker.png" alt="Joker" class="card-image" />
+								<span class="mt-2 text-xs font-normal text-gray-700">Joker</span>
+							</li>
+						</ul>
+					</li>
+					<li>
+						<span class="block mb-2">Talia Kart Wydarzeń:</span>
+						<p class="text-sm text-gray-700 mt-2 font-light">Karty z symbolami odpowiadającymi polom na planszy.</p>
+						<ul class="card-symbol-list mt-4">
+							<li class="flex flex-col items-center p-3 card-symbol-item">
+								<img src="symbole na planszy\mikrofon.png" alt="Mikrofon" class="card-image" />
+								<span class="mt-2 text-xs font-normal text-gray-700">Mikrofon</span>
+							</li>
+							<li class="flex flex-col items-center p-3 card-symbol-item">
+								<img src="symbole na planszy\shopping.png" alt="Shopping" class="card-image" />
+								<span class="mt-2 text-xs font-normal text-gray-700">Shopping</span>
+							</li>
+							<li class="flex flex-col items-center p-3 card-symbol-item">
+								<img src="symbole na planszy\auto.png" alt="Auto" class="card-image" />
+								<span class="mt-2 text-xs font-normal text-gray-700">Auto</span>
+							</li>
+							<li class="flex flex-col items-center p-3 card-symbol-item">
+								<img src="symbole na planszy\lapa.png" alt="Łapka" class="card-image" />
+								<span class="mt-2 text-xs font-normal text-gray-700">Łapka</span>
+							</li>
+						</ul>
+					</li>
+				</ul>
+			</div>
+
+			<!-- Sekcja przygotowania do gry -->
+			<div class="section">
+				<h2 class="text-xl font-bold text-gray-900 mb-6 pb-2 border-b-2 border-gray-300">Przygotowanie do Gry</h2>
+				<ol class="list-decimal list-inside space-y-3 text-sm font-light">
+					<li>Każdy gracz wybiera pionek i ustawia go na polu startowym.</li>
+					<li>Potasuj Talię Kart Ruchu i połóż ją rewersem do góry.</li>
+					<li>Potasuj Talię Kart Wydarzeń. Odkryj 3 karty, tworząc „Rynek Kart”.</li>
+					<li>Każdy gracz dobiera 5 kart z Talii Kart Ruchu.</li>
+				</ol>
+			</div>
+		</div>
+	</body>
+</html>
